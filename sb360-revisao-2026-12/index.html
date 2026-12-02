@@ -6,7 +6,7 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="theme-color" content="#0A1730"/>
-  <meta name="description" content="SB360 — Cenários de contratação, arquitetura da plataforma e proposta de implantação com prioridade ao financeiro."/>
+  <meta name="description" content="SB360 — Guia detalhado e visual de contratação do SB360, com arquitetura, financeiro, comparações, parcelas e implantação."/>
   <title>SB360 • Caminhos para começar | Heur.IA</title>
   <style>
     :root{--ink:#12223d;--muted:#627087;--blue:#1b63df;--navy:#09172e;--line:#dfe5ee;--bg:#f6f8fb;--paper:#fff;--mint:#02ac93;--gold:#e1b35f;--radius:19px;--shadow:0 18px 50px rgba(17,37,77,.075)}
@@ -14,25 +14,401 @@
     @media(max-width:980px){.nav{gap:14px}.nav a{font-size:11px}.hero-content{gap:25px}.foundation-layout{gap:22px}.offers{gap:13px}.offer-head,.offer-body{padding-left:21px;padding-right:21px}.offer-footer,.details{padding-left:21px;padding-right:21px}.pricing-top{align-items:start;flex-direction:column}}
     @media(max-width:760px){.wrap{padding:0 18px}.section{padding:67px 0}.head-inner{min-height:64px}.nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;padding:16px 20px;flex-direction:column;align-items:stretch;box-shadow:0 14px 25px #0002}.nav.open{display:flex}.nav a{font-size:14px;padding:9px 0}.header-action{display:none}.menu-btn{display:block;background:#f4f7fb;border:1px solid #e0e7f0;border-radius:9px;padding:8px 11px}.hero-content{grid-template-columns:1fr;gap:28px;padding-top:59px;padding-bottom:80px}.hero h1{font-size:clamp(42px,11vw,62px)}.hero-side{max-width:520px}.strip{grid-template-columns:repeat(2,1fr)}.strip-item:nth-child(2){border-right:0}.strip-item:nth-child(-n+2){border-bottom:1px solid #e8ecf3}.strip-item{padding:18px}.strip b{font-size:25px}.two-col,.foundation-layout,.offers,.finance-control,.recommend,.draft-area{grid-template-columns:1fr}.foundation-layout{gap:30px}.timeline,.cost-grid{grid-template-columns:1fr}.cost-grid{gap:10px}.recommend{padding:28px 23px}.recommend h2{font-size:33px}.choice-group{gap:7px}.choice{padding:11px}.choice strong{font-size:17px}.choice small{font-size:10px}.capacity-result{align-items:start;flex-direction:column}.footer-content{flex-direction:column;align-items:start}.offer-price strong{font-size:37px}.panel textarea{min-height:330px}}
     @media print{.header,.hero-buttons,.menu-btn,.btn,.details-toggle,.panel,.toast,.no-print{display:none!important}.hero{color:#101d34;background:white}.hero p,.hero h1{color:#101d34}.hero h1 em{color:#236bd6}.hero-side{display:none}.hero-content{display:block;padding:30px 0}.section{padding:30px 0;break-inside:avoid}.strip,.offer,.foundation-box,.phase,.cost,.info-card,.result{box-shadow:none}.offers,.two-col,.foundation-layout{grid-template-columns:1fr 1fr}.offer,.phase{break-inside:avoid}.foundation{background:white}.details{display:block!important}.footer{display:none}}
-  </style>
+  
+/* SB360 · guia detalhado V2 — aditivo visual sem remover a proposta existente */
+.guide-section{padding:96px 0;border-top:1px solid #e4eaf3;background:#fff}
+.guide-section.soft{background:#f3f7fc}
+.guide-section.night{background:#0a1933;color:#edf4ff;border-color:#14294b}
+.guide-section.night p,.guide-section.night .guide-sub{color:#b9c9df}
+.guide-kicker{font-size:11px;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:#126bd9;display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.guide-kicker::before{content:"";display:block;width:8px;height:8px;background:#08ad90;border-radius:100%}
+.night .guide-kicker{color:#90b8ff}
+.guide-section h2{font-size:clamp(30px,3.8vw,48px);letter-spacing:-.05em;line-height:1.1;margin:0 0 14px}
+.guide-sub{font-size:17px;max-width:840px;line-height:1.75;margin:0 0 30px}
+.guide-head{max-width:915px;margin-bottom:30px}
+.guide-head p:last-child{margin-bottom:0}
+.guide-legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0}
+.guide-pill{padding:7px 11px;border:1px solid #ced9e8;border-radius:999px;color:#34516e;font-size:11px;font-weight:750;background:#fff}
+.guide-pill.teal{border-color:#a5e6d8;background:#e3faf4;color:#06715e}
+.guide-pill.amber{border-color:#f5d7a2;background:#fff3dd;color:#835a13}
+.guide-pill.blue{border-color:#c5dcff;background:#eaf2ff;color:#1e60b6}
+.guide-card{border:1px solid #e1e8f3;border-radius:19px;background:#fff;box-shadow:0 10px 28px rgba(15,39,76,.045);padding:25px;min-width:0}
+.guide-card h3{font-size:19px;margin:8px 0 10px;line-height:1.24}
+.guide-card p{font-size:14px;line-height:1.72;margin:0 0 10px}
+.guide-card p:last-child{margin-bottom:0}
+.guide-card b,.guide-card strong{color:#12223d}
+.guide-card .guide-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:#edf4ff;color:#1b63df;font-size:21px;font-weight:800}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.guide-grid.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.guide-grid.quad{grid-template-columns:repeat(4,minmax(0,1fr))}
+.guide-note{border-left:4px solid #1b63df;border-radius:0 13px 13px 0;background:#eaf2ff;color:#294466;font-size:14px;line-height:1.8;padding:16px 19px;margin-top:20px}
+.guide-note.warning{border-color:#e9a94b;background:#fff5e5;color:#674921}
+.guide-note.green{border-color:#07a482;background:#e4f8f2;color:#155d4f}
+.guide-note b{color:inherit}
+.guide-highlight{font-weight:750;color:#17385d}
+.guide-ribbon{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:15px 17px;border:1px solid #dce7f5;border-radius:16px;background:#fff;margin:17px 0}
+.guide-ribbon span{font-size:12px;color:#576c89}
+.guide-ribbon a{font-size:12px;background:#edf3fd;color:#1b5db5;padding:8px 12px;border-radius:999px;font-weight:800;transition:background .2s}
+.guide-ribbon a:hover{background:#dce9fe}
+.guide-numeral{font-size:11px;font-weight:850;letter-spacing:.12em;color:#1471ce}
+.guide-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.guide-step{position:relative}
+.guide-step:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:38px;color:#4a83d7;background:#f3f7fc;width:18px;text-align:center;font-size:21px;font-weight:900;z-index:1}
+.guide-step .guide-card{height:100%}
+.guide-step .guide-card p{font-size:13px}
+.guide-value{font-size:24px;font-weight:850;letter-spacing:-.05em;color:#102441;line-height:1.2;margin:7px 0}
+.guide-flow{display:flex;gap:9px;overflow-x:auto;padding:8px 2px 12px;scroll-snap-type:x mandatory}
+.guide-flow>div{flex:1;min-width:140px;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:8px;padding:15px;border:1px solid #dbe5f1;background:#fff;border-radius:15px}
+.guide-flow>div:not(:last-child)::after{content:"➜";position:absolute;right:-13px;top:42px;font-size:20px;color:#4689dd;z-index:2}
+.guide-flow .guide-flow-num{font-size:11px;font-weight:900;color:#2970ce}
+.guide-flow strong{font-size:13px;line-height:1.3;color:#1c2e49}
+.guide-flow small{font-size:12px;line-height:1.55;color:#667890}
+.guide-flow .core-chip{margin-top:auto;padding:5px 7px;background:#e7f5ff;color:#2354a0;border-radius:7px;font-size:10px;font-weight:800}
+.guide-scope{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:stretch}
+.guide-scope .guide-card{height:100%}
+.guide-scope ul{padding-left:20px;line-height:1.75;color:#425773;font-size:14px}
+.guide-scope li{margin-bottom:9px}
+.guide-sep{height:1px;background:#e5eaf1;margin:18px 0}
+.guide-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
+.guide-comparison{overflow-x:auto;border:1px solid #dae3ef;border-radius:18px;background:#fff}
+.guide-comparison table{border-collapse:collapse;min-width:740px;width:100%}
+.guide-comparison th{background:#10264c;color:#fff;font-size:12px;text-align:left;line-height:1.5;padding:16px 15px;white-space:normal}
+.guide-comparison td{font-size:13px;line-height:1.6;padding:16px 15px;color:#445876;vertical-align:top;border-bottom:1px solid #e8edf5}
+.guide-comparison td:first-child{font-weight:800;color:#19314f}
+.guide-comparison tr:last-child td{border-bottom:none}
+.guide-comparison tr:nth-child(even) td{background:#f8faff}
+.guide-comparison .yes{font-weight:800;color:#08765d}
+.guide-comparison .maybe{font-weight:800;color:#98620f}
+.guide-comparison .no{font-weight:800;color:#a14f49}
+.guide-scope-title{font-size:13px;font-weight:850;letter-spacing:.01em;color:#28496f;margin:12px 0}
+.guide-finance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.guide-finance-grid .guide-card{border-top:4px solid #1b63df}
+.guide-finance-grid .guide-card:nth-child(2){border-top-color:#07a58a}
+.guide-finance-grid .guide-card:nth-child(3){border-top-color:#dc9a41}
+.guide-finance-grid .guide-card:nth-child(5){border-top-color:#07a58a}
+.guide-finance-grid .guide-card:nth-child(6){border-top-color:#dc9a41}
+.guide-mini-list{display:grid;gap:8px;margin-top:10px}
+.guide-mini-list>span{border:1px solid #edf0f6;background:#f7faff;border-radius:9px;padding:9px 10px;font-size:12px;color:#44607d;line-height:1.5}
+.guide-case{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide-case article{padding:19px 21px;border:1px solid #e0e6ee;background:#fff;border-radius:15px}
+.guide-case h3{font-size:16px;margin:5px 0 8px}
+.guide-case p{font-size:13px;margin-bottom:0}
+.guide-matrix-legend{margin-top:14px;font-size:12px;color:#6b7c92;line-height:1.7}
+.guide-total-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.guide-total{background:#f4f8ff;border-radius:14px;padding:18px;border:1px solid #dae6f5}
+.guide-total span{display:block;font-size:12px;color:#51678a;font-weight:750}
+.guide-total strong{display:block;font-size:27px;color:#162f55;letter-spacing:-.04em;margin:9px 0}
+.guide-total small{color:#6a7d99;font-size:11px;line-height:1.55}
+.guide-payrows{display:grid;gap:15px;margin:25px 0}
+.guide-payrow{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:17px}
+.guide-paytitle{font-size:13px;font-weight:850;color:#173454}
+.guide-paybars{display:flex;gap:4px;align-items:stretch;min-height:54px;width:100%}
+.guide-paybars>div{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:5px 4px;border-radius:7px;background:#e0edfe;color:#2157a2;text-align:center;min-width:0;font-size:11px;font-weight:800;line-height:1.35}
+.guide-paybars>div strong{font-size:12px;white-space:nowrap}
+.guide-paybars>div.dark{background:#255fb9;color:#fff}
+.guide-paybars>div.aqua{background:#d6f4e9;color:#086d56}
+.guide-paybars>div.amber{background:#fff0d4;color:#88600e}
+.guide-payrow small{color:#62748e;font-size:11px;line-height:1.5}
+.guide-money-table{width:100%;border-collapse:collapse}
+.guide-money-table td,.guide-money-table th{font-size:12px;padding:11px 13px;border-bottom:1px solid #e5ecf6;text-align:left}
+.guide-money-table th{background:#f3f7fd;color:#365775}
+.guide-money-table td{color:#405873}
+.guide-money-table td:last-child,.guide-money-table th:last-child{text-align:right;font-weight:800}
+.guide-eqn{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px;border-radius:15px;background:#eef5ff;margin:15px 0;color:#28496c;font-size:13px;font-weight:750}
+.guide-eqn strong{font-size:19px;color:#205aa4}
+.guide-bracket{font-size:26px;color:#93aacb}
+.guide-contract-contrast{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.guide-contract-contrast .guide-card:first-child{border-top:4px solid #2d76d4}
+.guide-contract-contrast .guide-card:last-child{border-top:4px solid #09a581}
+.guide-bars{display:grid;gap:16px}
+.guide-barline{display:grid;grid-template-columns:110px 1fr 105px;align-items:center;gap:15px;font-size:13px;font-weight:800;color:#254364}
+.guide-meter{height:20px;border-radius:999px;background:#e7edf5;overflow:hidden}
+.guide-meter span{height:100%;background:linear-gradient(90deg,#6ca7f1,#125bd1);display:block;border-radius:999px}
+.guide-meter.teal span{background:linear-gradient(90deg,#6bd6c1,#029d83)}
+.guide-hours{font-size:12px;color:#526780;text-align:right}
+.guide-contract-box{border-radius:16px;padding:22px 24px;background:#eaf3ff;border:1px solid #cbdff9}
+.guide-contract-box strong{color:#124987}
+.guide-contract-box p{font-size:13px;line-height:1.75;margin:8px 0 0}
+.guide-timeline{position:relative;display:grid;gap:16px;padding-left:28px;margin-top:16px}
+.guide-timeline::before{position:absolute;content:"";left:11px;top:6px;bottom:12px;width:2px;background:#d3e3f6}
+.guide-timeline>div{position:relative;background:#fff;border:1px solid #dfe7f3;border-radius:15px;padding:18px 20px}
+.guide-timeline>div::before{position:absolute;content:"";left:-25px;top:24px;width:13px;height:13px;background:#286ac1;border:4px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #286ac1;box-sizing:border-box}
+.guide-timeline strong{display:block;color:#183659;font-size:15px;margin-bottom:5px}
+.guide-timeline small{color:#5a6e8a;font-size:12px;line-height:1.6;display:block}
+.guide-timeline p{font-size:13px;color:#4a6380;margin:9px 0 0}
+.guide-status{padding:6px 10px;border-radius:8px;font-size:11px;font-weight:850;display:inline-block}
+.guide-status.existing{background:#dbf5eb;color:#096e50}
+.guide-status.pending{background:#fff2d7;color:#91620b}
+.guide-status.future{background:#e9effb;color:#295d9b}
+.guide-principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.guide-principles .guide-card{border-top:4px solid #3093da}
+.guide-faq{display:grid;gap:11px}
+.guide-faq details{background:#fff;border:1px solid #dce6f3;border-radius:15px;overflow:hidden}
+.guide-faq summary{cursor:pointer;list-style:none;padding:20px 50px 20px 21px;font-size:15px;font-weight:800;color:#183558;position:relative;line-height:1.5}
+.guide-faq summary::-webkit-details-marker{display:none}
+.guide-faq summary::after{content:"+";position:absolute;right:21px;top:15px;font-size:25px;color:#186bd3}
+.guide-faq details[open] summary::after{content:"−"}
+.guide-faq details[open]{border-color:#accaf7;box-shadow:0 10px 26px rgba(24,89,176,.065)}
+.guide-faq details p{font-size:14px;color:#405a78;line-height:1.85;margin:0;padding:0 23px 21px}
+.guide-faq details ul{padding:0 22px 20px 43px;color:#405a78;font-size:13px;line-height:1.7}
+.guide-decision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.guide-decision a{display:block;background:#fff;border:1px solid #d9e5f3;border-radius:17px;padding:21px;color:#203b60}
+.guide-decision a:hover{border-color:#5b91e1;background:#f8fbff}
+.guide-decision strong{display:block;font-size:18px;color:#113d75;margin-bottom:7px}
+.guide-decision small{display:block;font-size:13px;line-height:1.65;color:#5a7290}
+.guide-decision .guide-pointer{font-size:11px;font-weight:850;letter-spacing:.06em;color:#087c66;margin-bottom:11px;display:block}
+.guide-action{margin-top:25px;border-radius:18px;background:linear-gradient(105deg,#0f3260,#114a89);padding:26px 29px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.guide-action h3{color:#fff;margin:0 0 6px;font-size:19px}
+.guide-action p{color:#dceaff;font-size:13px;margin:0}
+.guide-action a{white-space:nowrap;border-radius:10px;background:#fff;color:#11477f;padding:13px 17px;font-size:13px;font-weight:850}
+@media(max-width:1050px){
+  .guide-grid.quad,.guide-steps,.guide-total-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide-grid.tri,.guide-finance-grid,.guide-principles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide-step:nth-child(2)::after{display:none}
+}
+@media(max-width:720px){
+  .guide-section{padding:65px 0}
+  .guide-section h2{font-size:32px}
+  .guide-sub{font-size:15px}
+  .guide-grid,.guide-grid.tri,.guide-grid.quad,.guide-scope,.guide-cols,.guide-finance-grid,.guide-case,.guide-contract-contrast,.guide-principles,.guide-decision{grid-template-columns:1fr}
+  .guide-steps{grid-template-columns:1fr}
+  .guide-step::after{display:none!important}
+  .guide-total-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide-card{padding:20px}
+  .guide-flow>div{flex:0 0 172px}
+  .guide-payrow{grid-template-columns:1fr;gap:7px}
+  .guide-paybars{min-height:56px}
+  .guide-paybars>div strong{font-size:10px}
+  .guide-barline{grid-template-columns:76px 1fr 75px;gap:9px;font-size:11px}
+  .guide-action{flex-direction:column;align-items:start}
+}
+@media print{
+  .guide-section{padding:25px 0;break-inside:auto}
+  .guide-card,.guide-faq details,.guide-timeline>div{box-shadow:none;break-inside:avoid}
+  .guide-section.night{background:#fff;color:#102441}
+  .guide-section.night p{color:#34445c}
+  .guide-faq details:not([open]) p{display:block}
+  .guide-action a{display:none}
+}
+
+</style>
 </head>
 <body>
-<header class="header"><div class="wrap head-inner"><a class="brand" href="#inicio" aria-label="Ir ao início"><span class="brand-mark">H.</span><span>HEUR.IA <small>PROPOSTA SB360</small></span></a><nav class="nav" id="topnav" aria-label="Navegação principal"><a href="#cenario">Cenário</a><a href="#nucleo">Arquitetura</a><a href="#modelos">Alternativas</a><a href="#simulador">Simulações</a><a href="#plano">Implantação</a><a href="#mensagem">Mensagem</a></nav><a class="header-action" href="#mensagem">Revisar proposta ↗</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="topnav" aria-label="Abrir menu">☰</button></div></header>
+<header class="header"><div class="wrap head-inner"><a class="brand" href="#inicio" aria-label="Ir ao início"><span class="brand-mark">H.</span><span>HEUR.IA <small>PROPOSTA SB360</small></span></a><nav class="nav" id="topnav" aria-label="Navegação principal"><a href="#cenario">Cenário</a><a href="#nucleo">Arquitetura</a><a href="#financeiro-explicado">Financeiro</a><a href="#modelos">Alternativas</a><a href="#simulador">Simulações</a><a href="#plano">Implantação</a><a href="#faq-detalhado">Dúvidas</a><a href="#mensagem">Mensagem</a></nav><a class="header-action" href="#mensagem">Revisar proposta ↗</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="topnav" aria-label="Abrir menu">☰</button></div></header>
 <main>
-<section class="hero" id="inicio"><div class="wrap hero-content"><div><span class="eyebrow">Documento interativo · negociação em estudo</span><h1>Começar pelo <em>financeiro.</em><br>Construir o SB360 completo.</h1><p class="lead">Quatro caminhos para viabilizar a implantação sem exigir R$ 40 mil de entrada agora — preservando arquitetura, qualidade e uma remuneração compatível com o trabalho.</p><div class="hero-buttons"><a class="btn light" href="#modelos">Ver as quatro opções <span>↗</span></a><a class="btn outline" style="color:#e3edff;border-color:#49647f" href="#nucleo">Entender o núcleo</a></div><p style="font-size:12px;margin-top:27px;color:#90a8c8">Versão para análise interna · 02/12/2026 · nenhum valor novo está aprovado</p></div><aside class="hero-side"><div class="hero-panel"><div class="hero-panel-top"><h3>Uma plataforma, várias frentes</h3><span class="tag dark">Visão de evolução</span></div><div class="hero-nucleus"><span class="icon-square">◈</span><div><b>Núcleo corporativo SB360</b><span>Usuários · permissões · dados · segurança · fluxos</span></div></div><div class="mini-modules"><div class="mini-module"><i>◉</i>Financeiro</div><div class="mini-module"><i>▦</i>Operações</div><div class="mini-module"><i>✧</i>Outras áreas</div></div><div class="hero-foot"><span><b>19 módulos</b><br>visão final original</span><span><b>6 módulos</b><br>frente financeira M08–M13</span><span><b>1 base</b><br>compartilhada</span></div></div></aside></div></section>
+<section class="hero" id="inicio"><div class="wrap hero-content"><div><span class="eyebrow">Documento interativo · negociação em estudo</span><h1>Começar pelo <em>financeiro.</em><br>Construir o SB360 completo.</h1><p class="lead">Quatro caminhos para viabilizar a implantação sem exigir R$ 40 mil de entrada agora — preservando arquitetura, qualidade e uma remuneração compatível com o trabalho.</p><div class="hero-buttons"><a class="btn light" href="#modelos">Ver as quatro opções <span>↗</span></a><a class="btn outline" style="color:#e3edff;border-color:#49647f" href="#nucleo">Entender o núcleo</a></div><p style="font-size:12px;margin-top:27px;color:#90a8c8">Versão detalhada para análise interna · 02/12/2026 · nenhum valor novo está aprovado</p></div><aside class="hero-side"><div class="hero-panel"><div class="hero-panel-top"><h3>Uma plataforma, várias frentes</h3><span class="tag dark">Visão de evolução</span></div><div class="hero-nucleus"><span class="icon-square">◈</span><div><b>Núcleo corporativo SB360</b><span>Usuários · permissões · dados · segurança · fluxos</span></div></div><div class="mini-modules"><div class="mini-module"><i>◉</i>Financeiro</div><div class="mini-module"><i>▦</i>Operações</div><div class="mini-module"><i>✧</i>Outras áreas</div></div><div class="hero-foot"><span><b>19 módulos</b><br>visão final original</span><span><b>6 módulos</b><br>frente financeira M08–M13</span><span><b>1 base</b><br>compartilhada</span></div></div></aside></div></section>
 <div class="wrap top-strip"><div class="strip"><div class="strip-item"><b>R$ 40 mil</b><span>entrada prevista inicialmente, agora inviável</span></div><div class="strip-item"><b>4 modelos</b><span>alternativas comerciais para negociação</span></div><div class="strip-item"><b>15–30 dias</b><span>imersão inicial solicitada em Salvador</span></div><div class="strip-item"><b>Financeiro</b><span>primeira prioridade, sem descartar o SB360</span></div></div></div>
 <section class="section" id="cenario"><div class="wrap"><div class="section-top"><span class="eyebrow">01 · Alinhamento</span><h2>O desafio não é apenas preço. É <span style="color:var(--blue)">modelo de contratação.</span></h2><p class="lead">A SB precisa começar, mas atravessa um período de menor disponibilidade de caixa. O caminho é reorganizar entrada, dedicação e escopo — sem reduzir o projeto a uma mensalidade simbólica.</p></div><div class="two-col"><article class="info-card"><span class="tag orange">O que a SB precisa</span><h3>Priorizar resultados no financeiro</h3><p>Começar com contas a pagar, agenda de pagamentos, conferências, integrações e automações úteis à operação. Validar o que já foi criado no BI e avançar por entregas verificáveis.</p><div class="quote">O objetivo é começar com foco. Não é obrigação contratar todos os 19 módulos no primeiro dia.</div></article><article class="info-card"><span class="tag green">O que a Heur.IA precisa preservar</span><h3>Arquitetura e dedicação profissional</h3><p>Desenvolvimento exige engenharia, integrações, segurança, testes, documentação e responsabilidade. Quantidade de módulos não define, sozinha, quanto vale um mês de trabalho.</p><div class="quote">Valor menor pode significar menos horas contratadas — não dedicação integral pelo preço de suporte.</div></article></div><div class="info-card" style="margin-top:19px"><div class="two-col" style="align-items:center"><div><h3>Referências da proposta de novembro</h3><p class="small">Base de comparação: valores efetivamente apresentados no documento executivo. Os cenários abaixo são <b>novas alternativas</b>.</p></div><div><table class="baseline-table"><tr><td>Mobilização inicial</td><td>R$ 40.000</td></tr><tr><td>Mensalidade remota</td><td>R$ 8.000</td></tr><tr><td>Presencial com estadia paga pela SB</td><td>R$ 10.000</td></tr><tr><td>Presencial com moradia pela Heur.IA</td><td>R$ 12.000</td></tr><tr><td>Dedicação de referência</td><td>160 h/mês</td></tr></table></div></div></div></div></section>
+
+<section class="guide-section soft" id="guia-visual">
+ <div class="wrap">
+  <div class="guide-head"><div class="guide-kicker">Guia ampliado · leia primeiro</div><h2>A negociação inteira, desenhada em quatro decisões.</h2><p class="guide-sub">O que está em discussão não é apenas <b>quanto custa o SB360</b>, mas <b>quanto a SB pode investir agora, o que recebe nessa etapa e quanto tempo de trabalho estará contratado</b>. Essas quatro perguntas organizam tudo.</p></div>
+  <div class="guide-ribbon"><span><b>Ir direto para:</b></span><a href="#nucleo">Núcleo</a><a href="#financeiro-explicado">Financeiro</a><a href="#modelos">Planos</a><a href="#pagamentos-explicados">Pagamentos</a><a href="#entregas-explicadas">Entregas</a><a href="#faq-detalhado">Dúvidas</a></div>
+  <div class="guide-steps">
+   <div class="guide-step"><div class="guide-card"><div class="guide-icon">1</div><h3>O que construir?</h3><p>O <b>núcleo compartilhado</b> e, primeiro, os processos financeiros. Os demais módulos entram por ondas futuras.</p></div></div>
+   <div class="guide-step"><div class="guide-card"><div class="guide-icon">2</div><h3>Como contratar?</h3><p><b>Dedicação mensal</b> (reserva de horas e disponibilidade) ou <b>preço fechado</b> (entrega delimitada). São compromissos diferentes.</p></div></div>
+   <div class="guide-step"><div class="guide-card"><div class="guide-icon">3</div><h3>Quanto de capacidade?</h3><p>R$ 4 mil podem contratar uma <b>parte</b> das horas. R$ 8 mil no remoto foi a referência para <b>dedicação integral</b>.</p></div></div>
+   <div class="guide-step"><div class="guide-card"><div class="guide-icon">4</div><h3>Como pagar?</h3><p>Podemos reduzir a <b>entrada</b>, parcelar a mobilização ou começar por uma fase menor. Cada opção muda prazo, alcance e fluxo de caixa.</p></div></div>
+  </div>
+  <div class="guide-note green"><b>Um acordo claro:</b> começar pelo financeiro não significa contratar o projeto de 19 módulos imediatamente. Da mesma forma, pagar pelo desenvolvimento de um módulo não significa receber automaticamente dedicação integral ou manutenção ilimitada.</div>
+ </div>
+</section>
 <section class="section foundation" id="nucleo"><div class="wrap foundation-layout"><div class="foundation-intro"><span class="eyebrow">02 · Engenharia da plataforma</span><h2>Antes do módulo financeiro, nasce a <span style="color:#2368bd">base compartilhada.</span></h2><p>Não é necessário construir os outros 18 módulos agora. Mas é indispensável que o primeiro módulo utilize uma arquitetura pensada para a plataforma crescer.</p><ul class="check-list"><li>Cadastros consistentes de empresas, setores, colaboradores, clientes e fornecedores.</li><li>Controle de acesso por perfil, hierarquia, aprovação e empresa.</li><li>Auditoria, documentos, notificações, integrações, backups e tratamento de erros.</li><li>Reutilização dessa mesma estrutura nos módulos futuros.</li></ul><p class="small" style="margin-top:24px">Construir o <b>núcleo essencial</b> agora é diferente de antecipar funcionalidades completas que ainda não serão utilizadas.</p></div><div class="foundation-box"><div class="foundation-title"><span class="badge-circle">⌘</span><div><strong>NÚCLEO CORPORATIVO</strong><span>Estrutura comum de produção</span></div></div><div class="foundation-grid"><div class="foundation-tile"><span class="tick">✓</span> Usuários e equipes</div><div class="foundation-tile"><span class="tick">✓</span> Login e permissões</div><div class="foundation-tile"><span class="tick">✓</span> Empresas e contratos</div><div class="foundation-tile"><span class="tick">✓</span> Hierarquia e alçadas</div><div class="foundation-tile"><span class="tick">✓</span> Auditoria e histórico</div><div class="foundation-tile"><span class="tick">✓</span> Alertas e documentos</div><div class="foundation-tile"><span class="tick">✓</span> Integrações e dados</div><div class="foundation-tile"><span class="tick">✓</span> Backups e segurança</div></div><div class="branch-line"></div><div class="module-grid"><div class="module focus">Financeiro<small>primeiro</small></div><div class="module">Operacional<small>expansão</small></div><div class="module">Outros módulos<small>futuro</small></div></div></div></div></section>
+
+<section class="guide-section soft" id="financeiro-explicado">
+ <div class="wrap">
+  <div class="guide-head"><div class="guide-kicker">Arquitetura aplicada ao dia a dia</div><h2>Como uma conta é tratada no SB360?</h2><p class="guide-sub">Exemplo didático de uma fatura recebida pelo financeiro. O fluxo final depende das regras de aprovação que a equipe da SB confirmar. Observe que a maior parte das etapas usa recursos do <b>núcleo</b>, mesmo quando só o financeiro está em implantação.</p></div>
+  <div class="guide-flow" aria-label="Exemplo de fluxo de contas a pagar">
+   <div><span class="guide-flow-num">ETAPA 01</span><strong>Receber a fatura</strong><small>Documento entra com empresa, fornecedor, vencimento e responsável.</small><span class="core-chip">Núcleo: cadastros e documentos</span></div>
+   <div><span class="guide-flow-num">ETAPA 02</span><strong>Conferir</strong><small>Verificar anexos, valores, duplicidades e condições antes de avançar.</small><span class="core-chip">Núcleo: histórico e regras</span></div>
+   <div><span class="guide-flow-num">ETAPA 03</span><strong>Solicitar aprovação</strong><small>Enviar ao gestor certo conforme regras e limites definidos pela empresa.</small><span class="core-chip">Núcleo: usuários e alçadas</span></div>
+   <div><span class="guide-flow-num">ETAPA 04</span><strong>Agendar pagamento</strong><small>Organizar por banco, unidade, prioridade e data planejada.</small><span class="core-chip">M08 + M09: financeiro</span></div>
+   <div><span class="guide-flow-num">ETAPA 05</span><strong>Confirmar e conferir</strong><small>Registrar comprovante; conciliar quando a fonte bancária permitir.</small><span class="core-chip">Núcleo + M11: auditoria</span></div>
+  </div>
+  <div class="guide-case">
+   <article><span class="guide-pill amber">Se cada módulo nascesse isolado</span><h3>Refazeríamos a base várias vezes.</h3><p>Financeiro teria um login, Operações outro; aprovação, usuários, arquivos e auditoria seriam implementados repetidamente. Isso tende a aumentar retrabalho e risco.</p></article>
+   <article><span class="guide-pill teal">Com um núcleo compartilhado</span><h3>A mesma estrutura serve a novas áreas.</h3><p>Quando Operações e Comercial forem acrescentados, aproveitarão autenticação, cadastros, alçadas, tarefas e histórico. Construímos o necessário agora, preparados para expandir.</p></article>
+  </div>
+  <div class="guide-note"><b>Tradução para o Heber:</b> o financeiro será o primeiro <b>módulo de negócio</b> a ganhar prioridade; o núcleo é o <b>alicerce técnico</b> obrigatório para esse módulo operar com segurança. Não é desenvolver os outros módulos antes da hora.</div>
+  <div class="guide-head" style="margin-top:62px"><div class="guide-kicker">Detalhamento do que chamamos “financeiro”</div><h2>Financeiro não é um botão único: são seis módulos, mais integração.</h2><p class="guide-sub">A proposta original separou o financeiro em M08–M13 e definiu M16 como integração e BI. Veja o papel de cada parte e por que um pacote essencial não equivale ao financeiro completo.</p></div>
+  <div class="guide-finance-grid">
+   <article class="guide-card"><span class="guide-pill blue">M08 · Financeiro</span><h3>Contas a pagar</h3><p>Recebimento, documentação, conferência, aprovação e acompanhamento das obrigações antes de efetuar o pagamento.</p><div class="guide-mini-list"><span><b>Exemplo:</b> nota recebida com comprovantes e centro de custo.</span><span><b>Validar:</b> quem confere, quem autoriza e quais dados são obrigatórios.</span></div></article>
+   <article class="guide-card"><span class="guide-pill blue">M09 · Financeiro</span><h3>Agenda de pagamentos</h3><p>Programação do que pagar, quando, por qual empresa ou banco, com estados de execução e comprovação.</p><div class="guide-mini-list"><span><b>Exemplo:</b> visualizar todas as obrigações que vencem na semana.</span><span><b>Validar:</b> regras de prioridade e origem da confirmação do pagamento.</span></div></article>
+   <article class="guide-card"><span class="guide-pill blue">M10 · Financeiro</span><h3>Faturamento e cobrança</h3><p>Faturas, parcelas, vencimentos, valores em aberto, atrasos e providências de cobrança com rastreabilidade.</p><div class="guide-mini-list"><span><b>Exemplo:</b> acompanhar cobrança parcial e parcela vencida.</span><span><b>Validar:</b> dados disponíveis e regras de faturamento.</span></div></article>
+   <article class="guide-card"><span class="guide-pill blue">M11 · Financeiro</span><h3>Banco × Wintour</h3><p>Conferência de recebimentos e movimentações contra registros do Wintour, com evidências e lista de exceções.</p><div class="guide-mini-list"><span><b>Exemplo:</b> identificar valor ou lançamento sem correspondência.</span><span><b>Depende de:</b> autorização, acessos e formatos das fontes.</span></div></article>
+   <article class="guide-card"><span class="guide-pill blue">M12 · Financeiro</span><h3>Comissões e condições</h3><p>Comparar o que era esperado, devido, cobrado e recebido, apontando divergências de regras e valores.</p><div class="guide-mini-list"><span><b>Exemplo:</b> comissão prevista não identificada no recebimento.</span><span><b>Validar:</b> tabelas, condições comerciais e exceções.</span></div></article>
+   <article class="guide-card"><span class="guide-pill blue">M13 · Financeiro</span><h3>Cartões corporativos</h3><p>Relacionar lançamentos, despesas, comprovantes e vendas, identificando pendências para conferência.</p><div class="guide-mini-list"><span><b>Exemplo:</b> cobrança de cartão sem comprovante associado.</span><span><b>Depende de:</b> extratos, acesso e regras de classificação.</span></div></article>
+  </div>
+  <div class="guide-card" style="margin-top:17px;border-color:#b8d6f9;background:#f5faff">
+   <div style="display:flex;gap:13px;align-items:start"><div class="guide-icon">↗</div><div><span class="guide-pill blue">M16 · Integrações e BI</span><h3>Os dados do Wintour e os indicadores não são “mais um financeiro isolado”.</h3><p>A integração já trabalhada é um <b>ativo técnico em estágio avançado</b>, que pode reduzir retrabalho. Antes de considerá-la concluída em produção, precisamos comparar resultados com o Wintour e com o BI, conferir dados reais, permissões, falhas, estabilidade e cobertura. O objetivo é reaproveitar o que existe — sem cobrar como se fosse feito do zero, nem declarar validado o que ainda não foi homologado.</p></div></div>
+  </div>
+  <div class="guide-scope" style="margin-top:20px">
+   <article class="guide-card"><span class="guide-pill teal">Pacote essencial da opção C · R$ 50 mil indicativos</span><h3>O que entra nessa primeira compra por projeto?</h3><ul><li>Núcleo corporativo <b>essencial</b> para operação financeira.</li><li><b>M08:</b> contas a pagar dentro dos fluxos aprovados.</li><li><b>M09:</b> programação de pagamentos.</li><li><b>M11:</b> um fluxo <b>inicial</b> de conferência/conciliação, não todo o módulo.</li><li><b>M16:</b> homologação da parte de BI já desenvolvida relacionada ao financeiro.</li><li>Testes, treinamento inicial, documentação e critérios de aceite dessas entregas.</li></ul></article>
+   <article class="guide-card"><span class="guide-pill amber">Não incluído no pacote essencial</span><h3>O que ainda exige outra etapa ou negociação?</h3><ul><li>Implantação completa de <b>M10, M12 e M13</b>.</li><li>Todas as regras avançadas e exceções de M11 que não forem pactuadas.</li><li>Integrações bancárias indisponíveis, contratadas à parte ou sem autorização.</li><li>Os demais módulos corporativos de M01 a M19.</li><li>Dedicação exclusiva de 160 h/mês e suporte indefinido após o aceite.</li></ul></article>
+  </div>
+  <div class="guide-note warning"><b>Por que não prometer todo o financeiro em 90 dias?</b> A estimativa original era de <b>200–260 horas</b> para o núcleo e <b>440–580 horas</b> para M08–M13 (total preliminar de <b>640–840 horas</b>, sem tratar M16 como integralmente incluído). Três meses a 160 horas representam <b>480 horas disponíveis</b>. A IA e o reuso podem acelerar, mas não garantem fechar essa diferença sem validação técnica.</div>
+ </div>
+</section>
 <section class="section" id="modelos"><div class="wrap"><div class="pricing-top"><div class="section-top"><span class="eyebrow">03 · Proposta de negociação</span><h2>Quatro caminhos possíveis.</h2><p class="lead">Todos são cenários preliminares. O objetivo é encontrar o melhor equilíbrio entre desembolso, capacidade de desenvolvimento e compromissos de entrega.</p></div><span class="note-pill">Valores em R$ · honorários</span></div><div class="offers">
 <article class="offer featured"><div class="offer-head"><div class="topline"><span class="tag green">A · Menor risco de entrada</span><span class="tag navy">Piloto</span></div><h3>Piloto financeiro · 90 dias</h3><p>Começar agora e decidir a expansão após resultados iniciais.</p><div class="offer-price"><strong>R$ 26 mil</strong><span>total dos 3 meses</span></div><div class="offer-split"><div><small>1º mês · Salvador</small><b>R$ 10.000</b></div><div><small>2 meses · Boa Vista</small><b>R$ 8.000/mês</b></div></div></div><div class="offer-body"><ul><li>Sem cobrança de mobilização de R$ 40 mil neste piloto.</li><li>Dedicação ao núcleo essencial e primeiros fluxos financeiros.</li><li>Validação da integração Wintour/BI já desenvolvida.</li><li>Decisão de continuidade após os 90 dias.</li></ul></div><div class="offer-footer"><span>Passagem, estadia e tecnologia: SB.</span><button class="details-toggle" data-detail="a" aria-expanded="false">Ver condições ＋</button></div><div class="details" id="detail-a"><b>Limite da contratação:</b> escopo priorizado e critérios de aceite definidos no início. O valor não promete todo o financeiro em 90 dias.<br><b>Sites:</b> manutenção atual de R$ 1.500/mês permanece separada durante o piloto, salvo acordo específico.<br><b>Continuidade:</b> novo contrato ou aditivo após avaliação.</div></article>
 <article class="offer"><div class="offer-head"><div class="topline"><span class="tag">B · Plano completo</span><span class="tag navy">Entrada parcelada</span></div><h3>SB360 integral, caixa distribuído</h3><p>Preservar a proposta completa, distribuindo os R$ 40 mil de mobilização.</p><div class="offer-price"><strong>R$ 138 mil</strong><span>12 meses · exemplo com 1 em Salvador</span></div><div class="offer-split"><div><small>Na assinatura</small><b>R$ 8.000</b></div><div><small>Saldo de mobilização</small><b>8 × R$ 4 mil</b></div></div></div><div class="offer-body"><ul><li>Mensalidade: R$ 8 mil remoto ou R$ 10 mil presencial com estadia paga pela SB.</li><li>Parcelas de R$ 4 mil adicionais do mês 5 ao 12.</li><li>Objetivo de implantação do núcleo e 19 módulos, com cronograma revalidado.</li><li>Sites existentes incluídos no pacote, como na proposta original.</li></ul></div><div class="offer-footer"><span>1º mês em Salvador: R$ 18 mil, incluindo entrada.</span><button class="details-toggle" data-detail="b" aria-expanded="false">Ver condições ＋</button></div><div class="details" id="detail-b"><b>Fluxo:</b> mês 1 = R$ 18 mil; meses 2–4 = R$ 8 mil; meses 5–12 = R$ 12 mil, com um único mês presencial.<br><b>Prazo e capacidade:</b> o objetivo de 19 módulos em 12 meses precisa ser replanejado à luz da prioridade financeira e das integrações.<br><b>Despesas externas:</b> fora dos honorários.</div></article>
 <article class="offer"><div class="offer-head"><div class="topline"><span class="tag orange">C · Preço por entrega</span><span class="tag navy">Sem mensalidade de desenvolvimento</span></div><h3>Núcleo + Financeiro Essencial</h3><p>Projeto com preço fechado, escopo definido e pagamento por etapas.</p><div class="offer-price"><strong>R$ 50 mil</strong><span>preço global indicativo</span></div><div class="offer-split"><div><small>Entrada sugerida</small><b>R$ 14.000</b></div><div><small>3 parcelas seguintes</small><b>R$ 12.000</b></div></div></div><div class="offer-body"><ul><li>Núcleo essencial de produção compartilhado.</li><li>M08, M09, fluxo inicial do M11 e homologação relacionada ao M16.</li><li>Planejamento preliminar de 4 meses, a validar tecnicamente.</li><li>Demais financeiros M10, M12 e M13 não estão incluídos.</li></ul></div><div class="offer-footer"><span>Não há mensalidade adicional pelo mesmo desenvolvimento.</span><button class="details-toggle" data-detail="c" aria-expanded="false">Ver condições ＋</button></div><div class="details" id="detail-c"><b>Alternativa ampliada:</b> cerca de R$ 70 mil em 6 meses para núcleo + M08–M13, somente como referência para orçamento detalhado.<br><b>Dedicação:</b> organizada por entregas, não como 160 h/mês exclusivas.<br><b>Visitas e suporte:</b> condições próprias, com passagens e estadia pela SB. Sites permanecem no contrato atual.</div></article>
 <article class="offer"><div class="offer-head"><div class="topline"><span class="tag">D · Sem entrada</span><span class="tag navy">Mensalidade diluída</span></div><h3>SB360 completo, zero mobilização</h3><p>O investimento de mobilização é absorvido nas 12 mensalidades.</p><div class="offer-price"><strong>R$ 140 mil</strong><span>12 meses · exemplo com 1 em Salvador</span></div><div class="offer-split"><div><small>Mensalidade remota</small><b>R$ 11.500</b></div><div><small>Mensalidade presencial</small><b>R$ 13.500</b></div></div></div><div class="offer-body"><ul><li>Sem entrada separada.</li><li>Dedicação à plataforma completa, com planejamento por ondas.</li><li>Mesmas prioridades de implantação renegociadas.</li><li>Sites existentes integrados à contratação integral.</li></ul></div><div class="offer-footer"><span>Maior mensalidade, menor desembolso de partida.</span><button class="details-toggle" data-detail="d" aria-expanded="false">Ver condições ＋</button></div><div class="details" id="detail-d"><b>Exemplo:</b> 1 × R$ 13,5 mil + 11 × R$ 11,5 mil = R$ 140 mil.<br><b>Condições:</b> despesas externas e estadia separadas. Cronograma completo não é garantia incondicional e será revisto após replanejamento.<br><b>Comparabilidade:</b> B e D são planos de 12 meses; A e C são recortes menores.</div></article>
 </div><div class="note"><b>Atenção:</b> os totais de A e C cobrem períodos e escopos menores; não devem ser comparados diretamente aos 12 meses de B e D. Preços indicativos para discussão, sujeitos a escopo, validação de horas, forma jurídica de contratação e condições fiscais.</div></div></section>
+
+<section class="guide-section" id="pagamentos-explicados">
+ <div class="wrap">
+  <div class="guide-head"><div class="guide-kicker">Planos A, B, C, D · números sem dúvida</div><h2>Quanto a empresa paga em cada mês, exatamente?</h2><p class="guide-sub">Aqui estão os fluxos de caixa, <b>não só os totais</b>. O exemplo dos planos B e D considera <b>um mês presencial em Salvador</b> e os demais remotos. Passagens, hospedagem, infraestrutura e tributos não entram nesses honorários.</p></div>
+  <div class="guide-total-grid">
+   <div class="guide-total"><span>A · Piloto 3 meses</span><strong>R$ 26 mil</strong><small>Menor compromisso inicial. Não é o programa completo.</small></div>
+   <div class="guide-total"><span>B · Programa 12 meses</span><strong>R$ 138 mil</strong><small>Entrada reduzida + mobilização parcelada.</small></div>
+   <div class="guide-total"><span>C · Projeto 4 meses</span><strong>R$ 50 mil</strong><small>Preço fechado do pacote essencial definido.</small></div>
+   <div class="guide-total"><span>D · Programa 12 meses</span><strong>R$ 140 mil</strong><small>Sem entrada separada. Mensalidades maiores.</small></div>
+  </div>
+  <div class="guide-card" style="margin-top:22px">
+   <h3>Desenho das parcelas — a largura representa a quantidade de meses</h3>
+   <p>As barras mostram quanto cada etapa mensal custa. A e C encerram antes porque são contratos menores. Os totais de B/D variam no simulador existente quando se alteram os meses presenciais.</p>
+   <div class="guide-payrows">
+    <div class="guide-payrow"><div class="guide-paytitle">A · 3 meses</div><div><div class="guide-paybars"><div class="dark" style="flex:1"><strong>R$ 10 mil</strong>mês 1</div><div style="flex:1"><strong>R$ 8 mil</strong>mês 2</div><div style="flex:1"><strong>R$ 8 mil</strong>mês 3</div></div><small>Presencial no mês 1, remoto nos meses 2 e 3. Entrada de mobilização: R$ 0.</small></div></div>
+    <div class="guide-payrow"><div class="guide-paytitle">B · 12 meses</div><div><div class="guide-paybars"><div class="dark" style="flex:1"><strong>R$ 18 mil</strong>mês 1</div><div style="flex:3"><strong>R$ 8 mil/mês</strong>meses 2–4</div><div class="aqua" style="flex:8"><strong>R$ 12 mil/mês</strong>meses 5–12</div></div><small>Mês 1 = R$ 8 mil de entrada + R$ 10 mil de presencial. Meses 5–12 = R$ 8 mil remotos + R$ 4 mil de mobilização parcelada.</small></div></div>
+    <div class="guide-payrow"><div class="guide-paytitle">C · 4 meses</div><div><div class="guide-paybars"><div class="dark" style="flex:1"><strong>R$ 14 mil</strong>mês 1</div><div class="amber" style="flex:3"><strong>R$ 12 mil/mês</strong>meses 2–4</div></div><small>Preço global do pacote essencial; não se soma outra mensalidade pelo mesmo desenvolvimento.</small></div></div>
+    <div class="guide-payrow"><div class="guide-paytitle">D · 12 meses</div><div><div class="guide-paybars"><div class="dark" style="flex:1"><strong>R$ 13,5 mil</strong>mês 1</div><div style="flex:11"><strong>R$ 11,5 mil/mês</strong>meses 2–12</div></div><small>Mobilização diluída; não existe entrada adicional. Presencial inicial com hospedagem custeada pela SB.</small></div></div>
+   </div>
+  </div>
+  <div class="guide-grid" style="margin-top:19px">
+   <article class="guide-card"><span class="guide-pill blue">A conta da opção B</span><h3>Por que dá R$ 138 mil?</h3><div class="guide-eqn"><span>R$ 18 mil</span><span class="guide-bracket">+</span><span>3 × R$ 8 mil</span><span class="guide-bracket">+</span><span>8 × R$ 12 mil</span><span class="guide-bracket">=</span><strong>R$ 138 mil</strong></div><p>O total inclui os R$ 40 mil de mobilização: R$ 8 mil na assinatura e oito parcelas de R$ 4 mil. Não existe uma segunda cobrança desses mesmos R$ 40 mil.</p></article>
+   <article class="guide-card"><span class="guide-pill teal">A conta da opção D</span><h3>Por que dá R$ 140 mil?</h3><div class="guide-eqn"><span>R$ 13,5 mil</span><span class="guide-bracket">+</span><span>11 × R$ 11,5 mil</span><span class="guide-bracket">=</span><strong>R$ 140 mil</strong></div><p>A mensalidade é maior porque absorve o custo de mobilização. Esse modelo não tem obrigação inicial de R$ 40 mil além das parcelas.</p></article>
+  </div>
+  <div class="guide-head" style="margin-top:53px"><div class="guide-kicker">O que o preço compra</div><h2>Comparar valores sem comparar o escopo seria injusto.</h2></div>
+  <div class="guide-comparison" role="region" aria-label="Tabela detalhada dos planos" tabindex="0">
+   <table><thead><tr><th>Aspecto</th><th>A · Piloto</th><th>B · Completo parcelado</th><th>C · Projeto essencial</th><th>D · Completo sem entrada</th></tr></thead>
+   <tbody>
+    <tr><td>Prazo da contratação</td><td>3 meses</td><td>12 meses</td><td>4 meses, preliminares</td><td>12 meses</td></tr>
+    <tr><td>Forma de remuneração</td><td>Dedicação mensal</td><td>Dedicação mensal + mobilização parcelada</td><td>Preço global por escopo</td><td>Dedicação mensal, mobilização diluída</td></tr>
+    <tr><td>Entrada adicional de R$ 40 mil</td><td class="no">Não</td><td class="no">Não à vista</td><td class="no">Não</td><td class="no">Não</td></tr>
+    <tr><td>Núcleo corporativo</td><td class="maybe">Evolução priorizada</td><td class="yes">Planejado no programa</td><td class="yes">Essencial, com escopo definido</td><td class="yes">Planejado no programa</td></tr>
+    <tr><td>Financeiro completo M08–M13</td><td class="no">Não prometido em 90 dias</td><td class="maybe">Meta de implantação por ondas</td><td class="no">Não: pacote essencial</td><td class="maybe">Meta de implantação por ondas</td></tr>
+    <tr><td>Todos os 19 módulos</td><td class="no">Não</td><td class="maybe">Objetivo sujeito a replanejamento</td><td class="no">Não</td><td class="maybe">Objetivo sujeito a replanejamento</td></tr>
+    <tr><td>Dedicação integral de referência</td><td class="maybe">A pactuar no piloto</td><td class="yes">160 h/mês de referência</td><td class="no">Não há exclusividade automática</td><td class="yes">160 h/mês de referência</td></tr>
+    <tr><td>Sites HPB, Grupo SB e SBI</td><td>Contrato vigente separado</td><td class="yes">Incluídos no pacote</td><td>Contrato vigente separado</td><td class="yes">Incluídos no pacote</td></tr>
+    <tr><td>Viagem e estadia em Salvador</td><td>SB paga à parte</td><td>SB paga à parte</td><td>Visita a pactuar; SB paga à parte</td><td>SB paga à parte</td></tr>
+    <tr><td>Após o período contratado</td><td>Novo acordo</td><td>Continuidade a contratar</td><td>Suporte posterior a contratar</td><td>Continuidade a contratar</td></tr>
+   </tbody></table>
+  </div>
+  <p class="guide-matrix-legend">“Meta de implantação” não significa prazo incondicional: fontes, acessos, requisitos e capacidade real deverão ser homologados. Comparações financeiras diretas fazem sentido apenas entre B e D, que cobrem o mesmo período de 12 meses.</p>
+ </div>
+</section>
 <section class="section foundation" id="simulador"><div class="wrap"><div class="section-top"><span class="eyebrow">04 · Simulações</span><h2>Visualize investimento e dedicação.</h2><p>Escolha quantos meses de imersão em Salvador haverá no primeiro ano. Os totais de B e D se atualizam automaticamente.</p></div><div class="finance-control"><div class="control"><h3>Meses presenciais</h3><p>Exemplos para modelos de 12 meses, com moradia e passagens custeadas pela SB.</p><div class="range-labels"><div><b id="salvadorValue">1</b><small>mês em Salvador</small></div><div style="text-align:right"><b id="remoteValue">11</b><small>meses em Boa Vista</small></div></div><input type="range" id="salvadorMonths" min="0" max="6" value="1" step="1" aria-label="Número de meses em Salvador"/><div class="steps"><span>0</span><span>3</span><span>6 meses</span></div><div class="foot-note">Este controle simula apenas a diferença de honorários entre presencial e remoto. Não inclui passagens, estadia ou despesas de tecnologia.</div></div><div class="result"><h3>Investimento anual ilustrativo</h3><div class="compare-row"><div><div class="heading">B · Entrada parcelada</div><div class="sub">R$ 40 mil mobilização + 12 mensalidades</div></div><div class="right"><b id="totalB">R$ 138.000</b><div><small id="entryB">1º mês: R$ 18.000</small></div></div></div><div class="compare-row"><div><div class="heading">D · Sem entrada</div><div class="sub">Somente 12 mensalidades</div></div><div class="right"><b id="totalD">R$ 140.000</b><div><small id="entryD">1º mês: R$ 13.500</small></div></div></div><div class="compare-row"><div><div class="heading">Diferença dos totais</div><div class="sub">D comparado com B</div></div><div class="right"><b id="totalDiff">R$ 2.000</b><div><small>independentemente dos meses presenciais</small></div></div></div><p class="small" style="margin:19px 0 0">Mudanças de imersão alteram também logística e despesas reais, que serão aprovadas separadamente.</p></div></div><div class="capacity" style="margin-top:22px"><div class="two-col" style="align-items:start"><div><span class="tag">Capacidade contratada</span><h3 style="margin-top:16px;font-size:25px">R$ 4 mil não significam dedicação integral</h3><p class="small">Se o investimento mensal diminuir, a disponibilidade e o ritmo também precisam mudar. Selecione um patamar para ver a referência de contratação remota.</p></div><div><div class="choice-group" aria-label="Escolher investimento mensal"><button class="choice active" data-cap="4000"><strong>R$ 4 mil</strong><small>parcial</small></button><button class="choice" data-cap="6000"><strong>R$ 6 mil</strong><small>intermediário</small></button><button class="choice" data-cap="8000"><strong>R$ 8 mil</strong><small>dedicação integral</small></button></div><div class="capacity-result"><div><strong id="capHours">60 h/mês</strong><span id="capDetail">Cerca de 15 horas por semana, sem exclusividade.</span></div><span class="tag navy" id="capType">Parcial</span></div></div></div><p class="small" style="margin:20px 0 0">São faixas comerciais sugeridas para negociação. Não incluem automaticamente a manutenção dos três sites, que permanece no contrato vigente nos modelos parciais.</p></div></div></section>
+
+<section class="guide-section soft" id="trabalho-explicado">
+ <div class="wrap">
+  <div class="guide-head"><div class="guide-kicker">Duas formas legítimas de contratar tecnologia</div><h2>Pagar por horas de dedicação não é a mesma coisa que comprar um módulo pronto.</h2><p class="guide-sub">É aqui que costuma nascer a confusão entre “pago um valor para desenvolver o Financeiro” e “pago uma mensalidade porque a pessoa está trabalhando no Financeiro”. As duas formas existem. O importante é escolher uma regra transparente, sem cobranças sobrepostas.</p></div>
+  <div class="guide-contract-contrast">
+   <article class="guide-card"><span class="guide-pill blue">Modelo de capacidade mensal · A, B e D</span><h3>O que a SB está contratando?</h3><p><b>Reserva de tempo, responsabilidade técnica, acompanhamento e disponibilidade.</b> A Heur.IA executa as tarefas priorizadas nesse período: núcleo, integrações, módulos, testes, suporte às entregas em uso e reuniões acordadas.</p><div class="guide-sep"></div><p><b>Exemplo:</b> por R$ 8 mil/mês no regime remoto, a referência são 160 horas. Se no mês 1 o trabalho é núcleo e financeiro e no mês 4 passa a ser operações, o valor não aumenta ou diminui somente por mudar o nome do módulo.</p><div class="guide-note" style="margin-bottom:0"><b>Entrega:</b> plano de trabalho mensal, acompanhamento das horas/capacidade, registro de avanços, demonstrações e validação do que entrou em uso.</div></article>
+   <article class="guide-card"><span class="guide-pill teal">Modelo por projeto · C</span><h3>O que a SB está comprando?</h3><p><b>Um conjunto delimitado de funcionalidades entregue e aceito.</b> O fornecedor organiza sua equipe e o método de trabalho para concluir o escopo pelo preço acordado. A empresa não contrata automaticamente exclusividade de 160 horas todos os meses.</p><div class="guide-sep"></div><p><b>Exemplo:</b> R$ 50 mil pelo núcleo essencial + fluxos financeiros pactuados, parcelados conforme cronograma. Essa compra não deve somar mais R$ 4 mil ou R$ 8 mil mensais de desenvolvimento pelas mesmas atividades.</p><div class="guide-note green" style="margin-bottom:0"><b>Entrega:</b> requisitos, critérios de aceite, documentação, testes, implantação e correções necessárias do escopo contratado.</div></article>
+  </div>
+  <div class="guide-head" style="margin-top:55px"><div class="guide-kicker">Capacidade e velocidade · exemplo visual</div><h2>Se a mensalidade cai, as horas reservadas também podem cair.</h2><p class="guide-sub">Abaixo estão as faixas <b>propostas para negociação</b>. Elas não são tabela salarial de mercado nem garantia de produtividade; servem para explicar por que uma mensalidade de R$ 4 mil não compra a mesma disponibilidade de R$ 8 mil.</p></div>
+  <div class="guide-card">
+   <div class="guide-bars">
+    <div class="guide-barline"><span>R$ 4 mil</span><div class="guide-meter"><span style="width:37.5%"></span></div><span class="guide-hours">60 h/mês</span></div>
+    <div class="guide-barline"><span>R$ 6 mil</span><div class="guide-meter teal"><span style="width:62.5%"></span></div><span class="guide-hours">100 h/mês</span></div>
+    <div class="guide-barline"><span>R$ 8 mil</span><div class="guide-meter"><span style="width:100%"></span></div><span class="guide-hours">160 h/mês</span></div>
+   </div>
+   <div class="guide-note warning"><b>Comparação ilustrativa:</b> 60 horas em vez de 160 significam menos tempo reservado no mês. Não é correto prometer o mesmo prazo de entrega sem reavaliar arquitetura, tarefas, dependências e apoio técnico. A referência comercial não elimina a necessidade de contrato com horas, prioridades e limites definidos.</div>
+  </div>
+  <div class="guide-grid" style="margin-top:17px">
+   <article class="guide-card"><h3>“Vou pagar só R$ 4 mil enquanto for o financeiro?”</h3><p>Pode ser um <b>contrato parcial de até 60 h/mês</b>, sem dedicação exclusiva, com desenvolvimento proporcional e cronograma maior. A contratação parcial não dá direito a exigir o ritmo do plano integral.</p></article>
+   <article class="guide-card"><h3>“Depois pago R$ 6 mil porque entrou Operações?”</h3><p>Pode, mas a justificativa correta é <b>aumentar a disponibilidade de 60 para 100 horas</b> (ou ampliar responsabilidades), não simplesmente colocar outro módulo no menu. O tamanho da demanda define a capacidade, não o nome da tela.</p></article>
+  </div>
+  <div class="guide-note green"><b>E a IA?</b> A tecnologia de IA acelera certas atividades de programação, documentação e análise, mas continua exigindo supervisão, testes, validação dos dados, segurança e responsabilidade. É um ganho de capacidade da Heur.IA que pode beneficiar os dois — não uma obrigação de vender dedicação integral por preço simbólico.</div>
+ </div>
+</section>
 <section class="section" id="plano"><div class="wrap"><div class="section-top"><span class="eyebrow">05 · Implantação</span><h2>Como começar, sem prometer o impossível.</h2><p class="lead">Uma sequência de trabalho para os primeiros 90 dias, sujeita à confirmação de acessos, prioridades e disponibilidade da equipe financeira.</p></div><div class="timeline"><article class="phase"><div class="number">01</div><small>Primeiros 15–30 dias · Salvador</small><h3>Imersão e estrutura</h3><p>Mapeamento real do financeiro, regras de aprovação, acessos, núcleo essencial, homologação inicial dos dados Wintour/BI e organização das primeiras automações.</p></article><article class="phase"><div class="number">02</div><small>Segundo mês · Remoto</small><h3>Construção e testes</h3><p>Desenvolver fluxos priorizados, consolidar cadastros, registros e permissões, testar operações com usuários autorizados, tratar divergências e registrar evidências.</p></article><article class="phase"><div class="number">03</div><small>Terceiro mês · Remoto</small><h3>Primeiro balanço</h3><p>Medir o que entrou em uso, avaliar falhas e gargalos, revisar prioridades e negociar a continuidade do financeiro e os próximos módulos.</p></article></div><div class="two-col" style="margin-top:21px"><div class="info-card"><span class="tag green">Ativo que já existe</span><h3>Integração Wintour / BI</h3><p>Há trabalho técnico anterior avançado que pode ser reaproveitado no projeto. Antes de classificar como produto concluído, é necessário validar dados, cobertura, estabilidade, regras e acesso com a SB.</p></div><div class="info-card"><span class="tag orange">Limite responsável</span><h3>19 módulos exigem replanejamento</h3><p>A proposta original estima <b>2.000–2.700 horas equivalentes</b> para o programa completo e 1.920 horas de referência anual. A IA pode aumentar produtividade, mas prazo e escopo só podem ser firmados com medição e dependências claras.</p></div></div></div></section>
+
+<section class="guide-section" id="entregas-explicadas">
+ <div class="wrap">
+  <div class="guide-head"><div class="guide-kicker">Da conversa à primeira operação real</div><h2>O que precisamos fazer, em que ordem e como saber se funcionou?</h2><p class="guide-sub">A prioridade é entregar processos reais utilizáveis, não apenas telas bonitas. Cada etapa terá requisitos, fonte dos dados, responsável da SB por validar e evidências para a aprovação.</p></div>
+  <div class="guide-timeline">
+   <div><span class="guide-pill blue">Antes de iniciar · condições para trabalhar</span><strong>Alinhamento e acessos</strong><small>Definir responsável da diretoria, interlocutores do financeiro, escopo inicial, horários, acesso autorizado a sistemas/fontes, ambiente de teste e política de dados. Sem essas condições, prazo de entrega pode ficar bloqueado.</small></div>
+   <div><span class="guide-pill blue">Salvador · primeiros 5 dias úteis, exemplo</span><strong>Mapear o processo real, ponta a ponta</strong><small>Ver com a equipe o que chega, quem confere, quem aprova, de onde vêm os valores, onde são registrados, o que costuma falhar e quais relatórios realmente precisam sair. Requisitos que ainda não foram confirmados ficam marcados como pendentes.</small></div>
+   <div><span class="guide-pill blue">Salvador · semanas 2 a 4, se autorizadas</span><strong>Implantar a base e demonstrar primeiro fluxo</strong><small>Usuários, papéis essenciais, empresas, cadastro e histórico; prototipar o fluxo financeiro prioritário; submeter a integração Wintour/BI à conferência com dados reais. Prazo depende de acessos e das decisões que forem tomadas.</small></div>
+   <div><span class="guide-pill blue">Boa Vista · segundo mês</span><strong>Desenvolvimento, testes e correções</strong><small>Consolidar regras, anexos e aprovações; implementar rotinas priorizadas, relatórios e trilhas de auditoria; testar perfis, duplicidades, erros, permissões e recuperação. Documentar o que está pronto e o que não está.</small></div>
+   <div><span class="guide-pill blue">Boa Vista · terceiro mês</span><strong>Homologação e decisão de continuidade</strong><small>Exercitar cenários reais autorizados, corrigir defeitos, registrar aceite por funcionalidade, treinar usuários designados e medir ganhos iniciais. Elaborar backlog e orçamento da próxima fase: continuar financeiro ou avançar outra área.</small></div>
+  </div>
+  <div class="guide-grid tri" style="margin-top:22px">
+   <article class="guide-card"><span class="guide-status existing">Trabalho existente</span><h3>Integrações e protótipos</h3><p>Já há desenvolvimento de integração Wintour/BI e elementos de interfaces. São pontos de partida e devem ser inventariados para reuso, sem refazer desnecessariamente.</p></article>
+   <article class="guide-card"><span class="guide-status pending">Falta validar</span><h3>Dados, regras e cobertura</h3><p>Precisamos confirmar o resultado das consultas, requisitos operacionais, autorização das interfaces, consistência das informações, limitações e aceitação da equipe financeira.</p></article>
+   <article class="guide-card"><span class="guide-status future">Ainda a desenvolver</span><h3>Operação robusta</h3><p>Login corporativo, perfis reais, fluxos integrados, auditoria, filas de erros, recuperação, segurança, homologação e sustentação exigem trabalho de engenharia.</p></article>
+  </div>
+  <div class="guide-head" style="margin-top:54px"><div class="guide-kicker">Critérios objetivos para não discutir “pronto” no achismo</div><h2>O que significa uma entrega aprovada?</h2></div>
+  <div class="guide-principles">
+   <article class="guide-card"><div class="guide-icon">✓</div><h3>Funciona com dados reais autorizados</h3><p>Comparação com a fonte, tratamento de dados ausentes e identificação da última atualização. Protótipo demonstrativo não equivale a produção.</p></article>
+   <article class="guide-card"><div class="guide-icon">♙</div><h3>Respeita quem pode fazer o quê</h3><p>Usuário sem alçada não aprova pagamentos. Logs mostram autoria, alterações e decisões. Informações financeiras ficam limitadas aos perfis autorizados.</p></article>
+   <article class="guide-card"><div class="guide-icon">◎</div><h3>Registra erro, suporta teste e permite recuperação</h3><p>Duplicidade, falhas de integração, anexos inválidos e ausência de autorização aparecem claramente. Existe procedimento para correção e evidências do aceite pela SB.</p></article>
+  </div>
+  <div class="guide-note warning"><b>Imersão de 15 ou 30 dias:</b> R$ 10 mil é a referência de remuneração para um mês de regime presencial com estadia custeada pela SB. Caso a permanência seja menor ou parcialmente presencial, a composição do período precisa ser negociada — não é correto assumir automaticamente metade da mensalidade. Viagem e hospedagem permanecem separadas.</div>
+ </div>
+</section>
 <section class="section foundation" id="custos"><div class="wrap"><div class="section-top"><span class="eyebrow">06 · Custos e responsabilidades</span><h2>Remuneração técnica é diferente de infraestrutura.</h2><p>Além dos honorários, a operação utiliza serviços e fornecedores. Eles devem ter orçamento aprovado e controles separados.</p></div><div class="cost-grid"><div class="cost"><span class="label">Hospedagem SB360</span><strong>~R$ 250/mês</strong><p>Referência de R$ 3.000/ano da proposta original. Confirmar plano, recursos e valor final.</p></div><div class="cost"><span class="label">Automação n8n</span><strong>~R$ 330/mês</strong><p>Referência inicial a validar pelo volume de execuções e infraestrutura escolhida.</p></div><div class="cost"><span class="label">IAs para desenvolvimento</span><strong>US$ 200/mês</strong><p>Duas assinaturas de US$ 100 previstas originalmente; contratar conforme a necessidade real e elegibilidade de benefícios.</p></div><div class="cost"><span class="label">Viagem de trabalho</span><strong>Sob aprovação</strong><p>Passagens, estadia e deslocamentos profissionais da imersão custeados pela SB nos modelos propostos.</p></div><div class="cost"><span class="label">APIs, dados e fornecedores</span><strong>Conforme uso</strong><p>Créditos de IA eventuais não substituem orçamento permanente. Wintour, Power BI, licenças e serviços adicionais dependem de acordos.</p></div><div class="cost"><span class="label">Sites HPB, Grupo SB e SBI</span><strong>R$ 1.500/mês</strong><p>Valor vigente, absorvido nos modelos completos B/D. Nos pilotos, projetos fechados e contratos parciais, continua separado salvo negociação.</p></div></div><div class="note"><b>Para assinar:</b> definir entregas, critérios de aceite, quantidade de horas, prazo, canais de suporte, responsabilidade por acessos e dados, licença/titularidade do código, cancelamento, tributos e despesas. Evitar cobrança dupla de desenvolvimento no modelo de preço fechado.</div></div></section>
+
+<section class="guide-section soft" id="despesas-explicadas">
+ <div class="wrap">
+  <div class="guide-head"><div class="guide-kicker">Separação de custos e responsabilidades</div><h2>O que é seu honorário e o que a SB precisa custear?</h2><p class="guide-sub">A proposta tem <b>dois grupos de despesas</b>. Um remunera a engenharia da Heur.IA. Outro mantém servidores, automações, integrações, licenças e viagens. Misturar tudo gera surpresa de orçamento.</p></div>
+  <div class="guide-grid">
+   <article class="guide-card"><div class="guide-icon">H.</div><h3>Honorários Heur.IA</h3><p>Arquitetura, desenvolvimento, integrações, testes, reuniões, implantação e suporte nas condições do plano. A remuneração não substitui gastos com fornecedores externos.</p><div class="guide-note green" style="margin-bottom:0"><b>Pagos à Heur.IA</b> conforme meses, horas ou marcos do modelo contratado.</div></article>
+   <article class="guide-card"><div class="guide-icon">SB</div><h3>Custos operacionais do projeto</h3><p>Hospedagem, n8n quando necessário, ferramentas de IA, chamadas de API, fornecedores, passagens, estadia e deslocamentos profissionais aprovados. Valor e contratação precisam ser confirmados pela SB.</p><div class="guide-note" style="margin-bottom:0"><b>Pagos ou reembolsados pela SB</b> separadamente, após aprovação.</div></article>
+  </div>
+  <div class="guide-comparison" style="margin-top:20px" role="region" tabindex="0" aria-label="Despesas e responsabilidade">
+    <table><thead><tr><th>Despesa</th><th>Valor da proposta original</th><th>Quem custeia?</th><th>O que precisa ficar claro?</th></tr></thead><tbody>
+      <tr><td>Hospedagem SB360</td><td>R$ 3.000/ano (~R$ 250/mês)</td><td>SB</td><td>Plano, recursos, backups, titularidade da conta e renovação.</td></tr>
+      <tr><td>n8n / automações</td><td>~R$ 330/mês</td><td>SB</td><td>Contratar se necessário; custos podem variar por número de execuções.</td></tr>
+      <tr><td>Duas IAs de desenvolvimento</td><td>US$ 200/mês previsto</td><td>SB, conforme acordo</td><td>Reavaliar se realmente precisamos das duas desde o primeiro mês.</td></tr>
+      <tr><td>IA de design</td><td>R$ 100/mês indicado</td><td>A negociar</td><td>Ferramenta já utilizada pela Heur.IA; evitar duplicidade.</td></tr>
+      <tr><td>Consumo de API/serviços</td><td>Variável; pode haver créditos elegíveis</td><td>SB</td><td>Créditos promocionais não são garantia permanente nem API ilimitada; definir teto de consumo.</td></tr>
+      <tr><td>Passagem / estadia / deslocamento profissional</td><td>Conforme autorização</td><td>SB</td><td>Datas, duração, padrão de hospedagem e forma de reembolso acordados antes da viagem.</td></tr>
+      <tr><td>Sites HPB / Grupo SB / SBI</td><td>R$ 1.500/mês vigentes</td><td>Conforme plano</td><td>Absorvidos em B/D; em A/C ou parcial, contrato atual segue separado.</td></tr>
+    </tbody></table>
+  </div>
+  <div class="guide-note warning"><b>Importante para a comparação:</b> os totais de R$ 26 mil, R$ 50 mil, R$ 138 mil e R$ 140 mil são <b>honorários sugeridos</b>. Eles não incluem automaticamente gastos de hospedagem, passagens, IA, APIs e terceiros. A forma de faturamento e os tributos precisam ser acertados antes da assinatura.</div>
+ </div>
+</section>
+<section class="guide-section" id="faq-detalhado">
+ <div class="wrap">
+  <div class="guide-head"><div class="guide-kicker">Tire as dúvidas antes da negociação</div><h2>Perguntas que o Heber provavelmente vai fazer.</h2><p class="guide-sub">As respostas abaixo também servem para você revisar a proposta. Abra cada pergunta para visualizar o raciocínio e as condições sem precisar interpretar o contrato sozinho.</p></div>
+  <div class="guide-faq">
+   <details><summary>1. Se o financeiro vem primeiro, por que preciso pagar pelo núcleo?</summary><p>Porque os fluxos financeiros dependem de identificação de usuário, regras de aprovação, cadastros de empresas e fornecedores, documentos, segurança e auditoria. Esse conjunto é compartilhado com os módulos futuros. O núcleo <b>essencial</b> é construído agora; as funções específicas de outras áreas não precisam ser antecipadas.</p></details>
+   <details><summary>2. Por que R$ 8 mil mesmo que você trabalhe só em um módulo?</summary><p>No contrato por dedicação, o valor remunera a capacidade mensal reservada e a responsabilidade técnica, e não a contagem de módulos. O período inclui arquitetura, correções, testes, reuniões, integrações e validação. Se a demanda for menor, a SB pode contratar <b>menos horas</b> e pagar menos, com prazo proporcional.</p></details>
+   <details><summary>3. Posso contratar um módulo por um valor fechado e também pagar R$ 4 mil por mês?</summary><p>É possível ter dois contratos para trabalhos <b>distintos</b>, por exemplo um módulo de preço fechado e suporte de outra plataforma. Mas não se deve cobrar novamente a mesma implantação sob uma mensalidade de desenvolvimento. No modelo C, o preço global já paga as entregas especificadas. Suporte futuro ou tarefas fora do escopo podem ter contratação própria.</p></details>
+   <details><summary>4. O piloto A entrega os seis módulos financeiros em 90 dias?</summary><p>Não há essa promessa. O piloto reserva capacidade por três meses para o núcleo, integração e os fluxos financeiros priorizados. O que efetivamente será homologado precisa ser planejado após o levantamento com as equipes. A proposta original estimava 640–840 horas apenas para núcleo e módulos M08–M13, antes de considerar todas as dependências.</p></details>
+   <details><summary>5. O que muda entre o piloto de R$ 26 mil e o projeto de R$ 50 mil?</summary><p><b>A:</b> compra três meses de capacidade de desenvolvimento, sem assegurar um pacote inteiro pré-definido de módulos. <b>C:</b> compra um escopo essencial acordado, com preço total e aceite por entregas. Em C não há exclusividade mensal automática; em A o foco é a dedicação contratada. Não são preços diretamente comparáveis.</p></details>
+   <details><summary>6. Por que a opção B custa R$ 138 mil e a D custa R$ 140 mil?</summary><p>Considerando apenas um mês presencial, a B é R$ 40 mil de mobilização (R$ 8 mil no início + oito parcelas de R$ 4 mil) mais R$ 98 mil de mensalidades (R$ 10 mil em Salvador e 11 × R$ 8 mil remotos). A D não separa a mobilização e paga R$ 13,5 mil no primeiro mês mais 11 × R$ 11,5 mil. O escopo global planejado é semelhante, mas a distribuição dos pagamentos muda.</p></details>
+   <details><summary>7. Os R$ 40 mil iniciais desapareceram para sempre?</summary><p>Na opção B, <b>não</b>: foram parcelados, preservando a mobilização de R$ 40 mil. Na opção D, a mobilização foi incorporada às mensalidades. Na A, não é cobrada porque se contrata um piloto menor. Na C, os trabalhos iniciais entram no preço global delimitado. Cada alternativa tem lógica própria.</p></details>
+   <details><summary>8. Se eu ficar 15 dias em Salvador, o mês presencial custa metade?</summary><p>Não necessariamente. A referência presencial inclui deslocamento do profissional, disponibilidade, agenda concentrada e trabalho de implantação. Uma imersão parcial precisa de regra de cálculo contratual expressa. Passagem, estadia e deslocamentos profissionais autorizados continuam separados do honorário.</p></details>
+   <details><summary>9. A integração com Wintour/Power BI já está pronta?</summary><p>Existe desenvolvimento técnico aproveitável, com testes preliminares. É preciso homologar cobertura, consistência, acesso, continuidade de sincronização, erros e correspondência com os dados oficiais da SB. Por isso, <b>não</b> estamos tratando o BI como 100% concluído ou implantado em produção.</p></details>
+   <details><summary>10. A IA vai fazer tudo sozinha e reduzir o prazo automaticamente?</summary><p>Não. Ferramentas de IA podem apoiar código, análise, documentação e testes, mas a engenharia, integração com sistemas externos, controle de qualidade, segurança e aceite permanecem sob responsabilidade profissional. Resultados e economia devem ser medidos; não convém prometer 19 módulos em 12 meses sem validar capacidade e dependências.</p></details>
+   <details><summary>11. Dois planos de IA precisam ser contratados já no primeiro mês?</summary><p>Não obrigatoriamente. A proposta original estimava duas assinaturas de US$ 100/mês para desenvolvimento. Podemos iniciar com o mínimo tecnicamente necessário, verificar os benefícios e monitorar uso. Créditos de API dependem de elegibilidade, ativação e regras vigentes; não equivalem a consumo gratuito permanente.</p></details>
+   <details><summary>12. O que acontece com os sites e com o suporte depois da implantação?</summary><p>Nos modelos B e D, o atendimento aos sites HPB, Grupo SB e SBI está integrado às mensalidades conforme o contrato. No piloto A e no projeto C, a manutenção atual de R$ 1.500/mês segue separada, salvo ajuste expresso. Suporte aos módulos em uso durante a implantação segue os limites do modelo; a sustentação posterior deve ser negociada, não é vitalícia nem ilimitada.</p></details>
+   <details><summary>13. Quem responde por dados financeiros, acessos e segurança?</summary><p>A SB indica responsáveis, concede permissões autorizadas e valida dados e regras. A Heur.IA implementa os controles técnicos acordados, restringe acessos conforme perfis aprovados e documenta incidentes. Responsabilidades, cópias de segurança, confidencialidade, titularidade de contas e regras de tratamento de dados precisam constar do contrato.</p></details>
+   <details><summary>14. O que acontece se uma integração externa não permitir acesso?</summary><p>O bloqueio deve ser registrado, com prova da dependência e do impacto. Podemos avaliar importação autorizada, fluxo manual de contingência ou outra interface, mas não assumir que um fornecedor disponibilizará uma API que ainda não foi confirmada. Mudanças relevantes de esforço, escopo e prazo exigem acordo.</p></details>
+   <details><summary>15. O que precisa ser decidido agora, e o que pode ficar para depois?</summary><p>Agora: modalidade, orçamento inicial, regime presencial/remoto, capacidade, primeiras funcionalidades financeiras, responsáveis e critérios de aceite. Depois, após o diagnóstico validado: sequência fina das funções restantes, integração de fornecedores com acesso pendente, valores de módulos futuros e expansão para toda a empresa.</p></details>
+  </div>
+ </div>
+</section>
 <section class="section" id="recomendacao"><div class="wrap"><div class="recommend"><div><span class="eyebrow">07 · Estratégia comercial</span><h2>Flexibilizar o desembolso.<br>Não desvalorizar a engenharia.</h2><p>Eu abriria a negociação com o modelo B: mantém a visão integral do SB360 e parcela a mobilização. Se o momento financeiro impedir esse compromisso, o piloto A cria um começo controlado. Se o Heber quiser comprar apenas uma entrega, usa-se o modelo C.</p></div><div class="recommend-list"><div class="recommend-item"><div class="num">1</div><div><b>Primeira oferta: B · Entrada parcelada</b><span>Quando existe intenção real de contratar o programa completo.</span></div></div><div class="recommend-item"><div class="num">2</div><div><b>Alternativa de curto prazo: A · Piloto</b><span>Quando o caixa atual exige compromisso menor e avaliação em 90 dias.</span></div></div><div class="recommend-item"><div class="num">3</div><div><b>Se exigir preço por módulo: C · Projeto fechado</b><span>Escopo, entregas e aceite claros — sem mensalidade dupla pelo desenvolvimento.</span></div></div><div class="recommend-item"><div class="num">↗</div><div><b>Dezembro opcional: R$ 4 mil / 60 horas</b><span>Preparação remota, não exclusiva; contrato atual de sites continua. A imersão pode ser posterior.</span></div></div></div></div></div></section>
+
+<section class="guide-section soft" id="guia-escolha">
+ <div class="wrap">
+  <div class="guide-head"><div class="guide-kicker">Escolha guiada · próximo passo</div><h2>Qual opção responde melhor à realidade da SB hoje?</h2><p class="guide-sub">Em vez de escolher só pelo menor número, escolha pelo tipo de compromisso que o Heber está disposto a assumir. Cada cartão leva aos detalhes dos planos mantidos acima.</p></div>
+  <div class="guide-decision">
+   <a href="#modelos"><span class="guide-pointer">SE → o caixa está apertado e precisa começar por 90 dias</span><strong>A · Piloto de R$ 26 mil</strong><small>Três meses de trabalho, sem mobilização de R$ 40 mil. Avaliação formal antes de expandir.</small></a>
+   <a href="#modelos"><span class="guide-pointer">SE → quer todo o SB360, mas não consegue entrada alta</span><strong>B · Programa com entrada de R$ 8 mil</strong><small>Mobilização parcelada e dedicação mensal, com compromisso de planejamento da plataforma completa.</small></a>
+   <a href="#modelos"><span class="guide-pointer">SE → quer comprar só a primeira entrega financeira definida</span><strong>C · Projeto por escopo fechado</strong><small>Núcleo essencial e funcionalidades financeiras acordadas; preço e aceite por marcos.</small></a>
+   <a href="#modelos"><span class="guide-pointer">SE → quer o programa completo e não quer nenhuma entrada separada</span><strong>D · Programa com mensalidade maior</strong><small>Valor de mobilização diluído em parcelas do primeiro ano.</small></a>
+  </div>
+  <div class="guide-action"><div><h3>Não é necessário resolver tudo hoje.</h3><p>Para montar a versão definitiva, basta selecionar o formato inicial, delimitar o financeiro prioritário e confirmar a viagem e o orçamento do primeiro trimestre.</p></div><a href="#mensagem">Revisar mensagem ao Heber ↗</a></div>
+  <div class="guide-note"><b>Itens para colocar por escrito antes de assinar:</b> período e horas; preço, vencimentos e impostos; escopo e exclusões; fontes e acessos; validação e aceite; imersão, passagens e estadia; operação e suporte; titularidade/licença de código; confidencialidade, cancelamento e tratamento de alterações. Este site é material de negociação, não contrato.</div>
+ </div>
+</section>
 <section class="section foundation" id="mensagem"><div class="wrap"><div class="section-top"><span class="eyebrow">08 · Revisão antes de enviar</span><h2>Texto para o Heber e suas observações.</h2><p>Edite a mensagem diretamente aqui, copie quando estiver de acordo e registre abaixo o que deseja mudar na próxima versão do site. Nada é enviado automaticamente.</p></div><div class="draft-area"><div class="panel"><div class="panel-head"><b>Mensagem sugerida ao Heber</b><span class="tag">Editável</span></div><div class="panel-body"><textarea id="messageText" aria-label="Texto da mensagem ao Heber">Heber, fiquei pensando na nossa conversa. Entendo a dificuldade de assumir os R$ 40 mil agora, principalmente neste período de fim de ano, e acredito que conseguimos começar de outra forma.
 
 O financeiro pode e deve ser nossa primeira prioridade. Só precisamos ter em mente que ele não será um sistema isolado: antes, precisamos criar o núcleo do SB360 com usuários, permissões, segurança, cadastros, aprovações, auditoria e integrações. Essa base depois será reaproveitada pelos demais módulos.
@@ -64,5 +440,6 @@ Quero muito que o projeto aconteça, porque acredito no resultado que ele pode t
   el('downloadNotes').addEventListener('click',()=>{const t='REVISÃO SB360 — 02/12/2026\n\nObservações:\n'+(notes.value||'(sem observações)')+'\n\nMensagem ao Heber:\n'+message.value;const blob=new Blob([t],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SB360_observacoes_revisao.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Arquivo de revisão preparado.')});el('printPage').addEventListener('click',()=>window.print());
 })();
 </script>
+<!-- guia visual ampliado em 02/12/2026 -->
 </body>
 </html>
